@@ -1,0 +1,15 @@
+# Frontend
+frontend/node_modules
+frontend/dist
+frontend/.angular
+
+# Backend
+backend/node_modules
+backend/.env
+
+# Common
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

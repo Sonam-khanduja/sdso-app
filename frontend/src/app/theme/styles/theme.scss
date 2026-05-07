@@ -1,0 +1,684 @@
+// apps/sdso-app/src/styles.scss
+
+/* ============================================ */
+/* GLOBAL RESETS & BASE STYLES */
+/* ============================================ */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+app-root {
+  display: block;
+  width: 100%;
+}
+
+/* ============================================ */
+/* CUSTOM SCROLLBAR */
+/* ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* ============================================ */
+/* PAGE HEADERS */
+/* ============================================ */
+h1 {
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+h1:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: #3f51b5;
+  border-radius: 2px;
+}
+
+/* ============================================ */
+/* CARDS STYLING */
+/* ============================================ */
+mat-card {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+mat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* ============================================ */
+/* STATS GRID */
+/* ============================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: pointer;
+}
+
+.stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.stat-card:nth-child(4) {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.stat-card mat-card-content {
+  padding: 24px;
+}
+
+.stat-card h3 {
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.stat-card h2 {
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* ============================================ */
+/* BUTTON STYLING */
+/* ============================================ */
+button[mat-raised-button] {
+  border-radius: 8px !important;
+  text-transform: none !important;
+  font-weight: 500 !important;
+  padding: 0 24px !important;
+}
+
+/* ============================================ */
+/* FORM FIELDS */
+/* ============================================ */
+mat-form-field {
+  width: 100%;
+}
+
+/* ============================================ */
+/* SIDEBAR STYLING (CRITICAL MISSING) */
+/* ============================================ */
+.sidenav-container {
+  height: 100vh;
+  background: #f4f6f9;
+  display: flex;
+  height: 100vh;
+}
+
+.sidenav {
+  width: 260px;
+  height: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+  border-right: 1px solid #e0e0e0;
+}
+
+// .sidenav {
+//   width: 260px;
+//   background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+//   border-right: 1px solid #e0e0e0;
+// }
+
+.sidebar-header {
+  background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
+  color: white;
+  padding: 20px 16px;
+  font-size: 20px;
+  font-weight: 500;
+  text-align: center;
+}
+
+mat-nav-list a {
+  margin: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+mat-nav-list a:hover {
+  background: rgba(63, 81, 181, 0.1);
+  transform: translateX(5px);
+}
+
+mat-nav-list a.active {
+  background: rgba(63, 81, 181, 0.15);
+  color: #3f51b5;
+}
+
+mat-nav-list a mat-icon {
+  margin-right: 12px;
+}
+
+/* ============================================ */
+/* TOOLBAR STYLING (CRITICAL MISSING) */
+/* ============================================ */
+.mat-toolbar {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.theme-toggle {
+  margin-right: 8px;
+}
+
+.theme-toggle mat-icon {
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle:hover mat-icon {
+  transform: rotate(15deg);
+}
+
+.content {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN */
+/* ============================================ */
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  
+  h1 {
+    font-size: 24px;
+  }
+  
+  .stat-card h2 {
+    font-size: 28px;
+  }
+  
+  // .sidenav {
+  //   width: 200px !important;
+  // }
+  
+  .content {
+    padding: 16px;
+  }
+}
+
+/* ============================================ */
+/* ANIMATIONS */
+/* ============================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* ============================================ */
+/* STATUS BADGE COLORS */
+/* ============================================ */
+.status-active,
+.badge-active {
+  color: #4caf50;
+  font-weight: 500;
+}
+
+.status-inactive,
+.badge-inactive {
+  color: #f44336;
+  font-weight: 500;
+}
+
+.status-pending {
+  color: #ff9800;
+  font-weight: 500;
+}
+
+/* ============================================ */
+/* DARK MODE STYLES */
+/* ============================================ */
+body.dark-theme {
+  background-color: #1a1a2e;
+  color: #eeeeee;
+}
+
+/* Keep only ONE dark mode section - use the more comprehensive one */
+body.dark-theme .mat-mdc-card {
+  background: linear-gradient(135deg, #1e1e2e 0%, #2d2d3a 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
+}
+
+body.dark-theme .sidenav-container {
+  background: #1a1a2e;
+}
+
+body.dark-theme .sidenav {
+  // background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%);
+  border-right-color: #2a2a4a;
+}
+
+body.dark-theme .mat-toolbar {
+  background: #16213e;
+  color: #eeeeee;
+  border-bottom-color: #2a2a4a;
+}
+
+body.dark-theme .mat-mdc-table {
+  background-color: #1e1e2e !important;
+}
+
+// body.dark-theme .mat-mdc-header-row,
+// body.dark-theme .mat-mdc-header-cell {
+//   background-color: #2d2d3a !important;
+//   color: #ffffff !important;
+// }
+
+body.dark-theme .mat-mdc-row {
+  background-color: #1e1e2e !important;
+}
+
+body.dark-theme .mat-mdc-row:hover {
+  background-color: #2d2d3a !important;
+}
+
+body.dark-theme .mat-mdc-cell {
+  color: #e0e0e0 !important;
+}
+
+body.dark-theme .mat-icon {
+  color: #a0a0a0 !important;
+}
+
+body.dark-theme .mat-icon:hover {
+  color: #3b82f6 !important;
+}
+
+/* Dark mode table headers fix */
+// body.dark-theme .mat-mdc-table .mat-mdc-header-cell {
+//   background-color: #2d2d3a !important;
+//   color: #ffffff !important;
+//   border-bottom-color: #3d3d4a !important;
+// }
+
+.dark-theme .dashboard-header h1 {
+  color: #f5f3f3 !important;
+  background: linear-gradient(135deg, #e2e8f0 0%, #dbdfe4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+
+/* ============================================ */
+/* MISSING: ADMIN LAYOUT SPECIFIC STYLES */
+/* ============================================ */
+
+/* Ensure sidebar has proper height */
+// .sidenav {
+//   height: 100%;
+//   overflow-x: hidden;
+// }
+
+/* Toolbar spacing */
+// .toolbar {
+//   position: sticky;
+//   top: 0;
+//   z-index: 1000;
+// }
+
+/* Content area */
+// .content {
+//   padding: 24px;
+//   min-height: calc(100vh - 64px);
+// }
+
+/* Sidebar navigation icons */
+// .sidenav .mat-icon {
+//   margin-right: 12px;
+// }
+
+/* Active route styling */
+.active-link {
+  background-color: rgba(63, 81, 181, 0.1);
+  color: #3f51b5;
+}
+
+/* Dark mode active link */
+body.dark-theme .active-link {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+
+// apps/sdso-app/src/styles.scss
+
+/* ============================================ */
+/* SIDEBAR LIGHT MODE STYLES */
+/* ============================================ */
+// .sidenav {
+//   background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+//   border-right: 1px solid #e0e0e0;
+// }
+
+// .sidebar-header {
+//   background: linear-gradient(135deg, #3f51b5 0%, #5c6bc0 100%);
+//   color: white;
+//   padding: 20px 16px;
+//   text-align: center;
+// }
+
+.sidebar-header .logo-image {
+  max-width: 40px;
+  margin-bottom: 12px;
+}
+
+.sidebar-header span {
+  font-size: 18px;
+  font-weight: 500;
+  display: block;
+}
+
+/* Navigation menu items - Light mode */
+mat-nav-list a {
+  margin: 8px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  // color: #333333;
+}
+
+mat-nav-list a:hover {
+  background: rgba(63, 81, 181, 0.1);
+  transform: translateX(5px);
+}
+
+mat-nav-list a.active {
+  background: rgba(63, 81, 181, 0.15);
+  color: #3f51b5;
+}
+
+mat-nav-list a mat-icon {
+  margin-right: 12px;
+  // color: #555555;
+}
+
+mat-nav-list a.active mat-icon {
+  color: #3f51b5;
+}
+
+/* Submenu styles - Light mode */
+.submenu-toggle {
+  margin: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #333333;
+}
+
+.submenu-toggle:hover {
+  background: rgba(63, 81, 181, 0.1);
+}
+
+.submenu-toggle .menu-icon {
+  margin-right: 12px;
+  color: #555555;
+}
+
+.submenu-toggle .chevron-icon {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.submenu-toggle.open .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.submenu-items {
+  padding-left: 32px;
+}
+
+.submenu-items a {
+  margin: 4px 12px;
+  font-size: 14px;
+}
+
+/* ============================================ */
+/* SIDEBAR DARK MODE STYLES */
+/* ============================================ */
+// body.dark-theme .sidenav {
+//   background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%);
+//   border-right-color: #2a2a4a;
+// }
+
+body.dark-theme .sidebar-header {
+  background: linear-gradient(135deg, #1e1e2e 0%, #2d2d3a 100%);
+  border-bottom: 1px solid #3d3d4a;
+}
+
+body.dark-theme .sidebar-header span {
+  color: #ffffff;
+}
+
+/* Dark mode navigation items */
+body.dark-theme mat-nav-list a {
+  color: #b0b0b0;
+}
+
+body.dark-theme mat-nav-list a:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+}
+
+body.dark-theme mat-nav-list a.active {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+body.dark-theme mat-nav-list a mat-icon {
+  color: #888888;
+}
+
+body.dark-theme mat-nav-list a.active mat-icon {
+  color: #60a5fa;
+}
+
+body.dark-theme .submenu-toggle {
+  color: #b0b0b0;
+}
+
+body.dark-theme .submenu-toggle:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #60a5fa;
+}
+
+body.dark-theme .submenu-toggle .menu-icon {
+  color: #888888;
+}
+
+body.dark-theme .submenu-toggle.open {
+  color: #60a5fa;
+}
+
+body.dark-theme .submenu-toggle.open .menu-icon {
+  color: #60a5fa;
+}
+
+/* Divider in dark mode */
+body.dark-theme .mat-divider {
+  border-color: #2a2a4a !important;
+}
+
+
+
+.mat-expansion-panel-body {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+
+
+
+
+/* Dark mode table headers - Global fix */
+body.dark-theme {
+  // Table header cells
+  .mat-mdc-header-cell {
+    background-color: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-bottom-color: #334155 !important;
+  }
+  
+  // Sort header text
+  .mat-sort-header-container {
+    color: #f1f5f9 !important;
+  }
+  
+  // Sort arrow icon
+  .mat-sort-header-arrow {
+    color: #94a3b8 !important;
+    
+    svg {
+      fill: #94a3b8 !important;
+    }
+  }
+  
+  // Sort header content
+  .mat-sort-header-content {
+    color: #f1f5f9 !important;
+  }
+  
+  // Mtx grid specific icons
+  .mtx-grid-icon {
+    color: #94a3b8 !important;
+  }
+  
+  // Table cells
+  .mat-mdc-cell {
+    color: #cbd5e1 !important;
+  }
+  
+  // Active sort header
+  .mat-sort-header.mat-sort-header-sorted {
+    .mat-sort-header-container {
+      color: #60a5fa !important;
+    }
+    
+    .mat-sort-header-arrow {
+      color: #60a5fa !important;
+    }
+  }
+
+
+  .mat-mdc-paginator {
+    background-color: transparent !important;
+    color: #cbd5e1 !important;
+  }
+  
+  // Paginator text (items per page, page info)
+  .mat-mdc-paginator-range-label,
+  .mat-mdc-paginator-page-size-label,
+  .mat-mdc-paginator-page-size-value {
+    color: #cbd5e1 !important;
+  }
+  
+  // Paginator select dropdown
+  .mat-mdc-select-value-text,
+  .mat-mdc-select-arrow {
+    color: #cbd5e1 !important;
+  }
+  
+  // Paginator select panel background (dropdown)
+  .mat-mdc-select-panel {
+    background-color: #1e1e2e !important;
+  }
+  
+  // Paginator select options
+  .mat-mdc-option {
+    background-color: #1e1e2e !important;
+    color: #cbd5e1 !important;
+    
+    &:hover {
+      background-color: #2d2d3a !important;
+    }
+  }
+  
+  // Pagination buttons
+  .mat-mdc-icon-button {
+    color: #94a3b8 !important;
+    
+    &:hover {
+      color: #60a5fa !important;
+    }
+    
+    &.mat-mdc-paginator-navigation-next,
+    &.mat-mdc-paginator-navigation-previous {
+      color: #94a3b8 !important;
+    }
+  }
+  
+  // Disabled pagination buttons
+  .mat-mdc-icon-button.mat-mdc-button-disabled {
+    color: #475569 !important;
+  }
+  
+  // Page size select
+  .mat-mdc-paginator-page-size-select {
+    .mat-mdc-select-trigger {
+      color: #cbd5e1 !important;
+    }
+  }
+}
+
+
+

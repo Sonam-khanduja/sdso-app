@@ -1,0 +1,67 @@
+<!-- Banner Slider — WCAG 2.1 AA -->
+<section class="gov-slider"
+  aria-label="Featured announcements slideshow"
+  aria-roledescription="carousel"
+  (mouseenter)="onMouseEnter()"
+  (mouseleave)="onMouseLeave()">
+
+  <!-- Slides -->
+  <div role="group" [attr.aria-label]="'Slide ' + (currentIndex + 1) + ' of ' + slides.length">
+    <div *ngFor="let slide of slides; let i = index"
+         class="gov-slide"
+         [class.active]="i === currentIndex"
+         [attr.aria-hidden]="i !== currentIndex"
+         role="group"
+         aria-roledescription="slide"
+         [attr.aria-label]="slide.title + ', slide ' + (i + 1) + ' of ' + slides.length">
+
+      <img [src]="slide.imageUrl" [alt]="slide.altText" class="gov-slide-img" loading="eager"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <div class="gov-slide-fallback" style="display:none;" aria-hidden="true"></div>
+      <div class="gov-slide-overlay" aria-hidden="true"></div>
+
+      <div class="gov-slide-content">
+        <h2 class="gov-slide-title">{{ slide.title }}</h2>
+        <p class="gov-slide-sub">{{ slide.subtitle }}</p>
+        <a *ngIf="slide.ctaLabel && slide.ctaUrl"
+           [href]="slide.ctaUrl"
+           class="btn btn-warning fw-bold d-inline-flex align-items-center gap-2"
+           [attr.aria-label]="slide.ctaLabel + ' — ' + slide.title">
+          {{ slide.ctaLabel }}
+          <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prev / Next (visible on hover via CSS) -->
+  <button class="gov-slider-nav gov-slider-prev" type="button"
+          (click)="prevSlide()" aria-label="Previous slide">
+    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+  </button>
+  <button class="gov-slider-nav gov-slider-next" type="button"
+          (click)="nextSlide()" aria-label="Next slide">
+    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+  </button>
+
+  <!-- Dot indicators -->
+  <div class="gov-slider-dots" role="tablist" aria-label="Slide navigation">
+    <button *ngFor="let slide of slides; let i = index"
+            class="gov-dot"
+            [class.active]="i === currentIndex"
+            type="button" role="tab"
+            [attr.aria-selected]="i === currentIndex"
+            [attr.aria-label]="'Go to slide ' + (i + 1) + ': ' + slide.title"
+            (click)="goToSlide(i)">
+    </button>
+  </div>
+
+  <!-- Autoplay toggle -->
+  <button class="gov-autoplay-btn" type="button"
+          (click)="toggleAutoPlay()"
+          [attr.aria-label]="isAutoPlaying ? 'Pause slideshow' : 'Play slideshow'"
+          [attr.aria-pressed]="!isAutoPlaying">
+    <i [class]="isAutoPlaying ? 'fas fa-pause' : 'fas fa-play'" aria-hidden="true"></i>
+  </button>
+
+</section>

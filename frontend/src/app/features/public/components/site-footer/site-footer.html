@@ -1,0 +1,220 @@
+<!-- Site Footer — WCAG 2.1 AA, GIGW 3.0, DPDP Act -->
+<footer class="gov-footer" role="contentinfo" aria-label="Site footer">
+
+  <!-- ── TOP SECTION: Stats + Links ── -->
+  <div class="gov-footer-top">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- COL 1: Useful Links -->
+        <div class="col-lg-4 col-md-4 col-sm-6">
+          <h2 class="gov-footer-heading">
+            <i class="fas fa-link fa-sm me-2" aria-hidden="true"></i>
+            Useful Links
+          </h2>
+          <ul class="list-unstyled gov-footer-links mb-0" role="list">
+            <li *ngFor="let link of usefulLinks" role="listitem">
+              <a [href]="link.url"
+                 class="gov-footer-link"
+                 [attr.target]="link.external ? '_blank' : null"
+                 [attr.rel]="link.external ? 'noopener noreferrer' : null"
+                 [attr.aria-label]="link.label + (link.external ? ' (opens in new tab)' : '')">
+                <!-- <i class="fas fa-chevron-right fa-xs me-1" aria-hidden="true"></i> -->
+                {{ link.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- COL 2: Policies -->
+        <div class="col-lg-4 col-md-4 col-sm-6">
+          <h2 class="gov-footer-heading">
+            <i class="fas fa-shield-alt fa-sm me-2" aria-hidden="true"></i>
+            Policies
+          </h2>
+          <ul class="list-unstyled gov-footer-links mb-0" role="list">
+            <li *ngFor="let link of policyLinks" role="listitem">
+              <a [href]="link.url"
+                 class="gov-footer-link"
+                 [attr.aria-label]="link.label">
+                <!-- <i class="fas fa-chevron-right fa-xs me-1" aria-hidden="true"></i> -->
+                {{ link.label }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- COL 3: Site Statistics -->
+        <div class="col-lg-4 col-md-4 col-sm-12">
+          <h2 class="gov-footer-heading">
+            <i class="fas fa-chart-bar fa-sm me-2" aria-hidden="true"></i>
+            Site Statistics
+          </h2>
+
+          <div class="gov-footer-stats text-center" aria-label="Site statistics">
+
+            <!-- Loading state -->
+            <div *ngIf="statsLoading" class="gov-stats-placeholder" aria-live="polite" aria-busy="true">
+              <i class="fas fa-spinner fa-spin me-2" aria-hidden="true"></i>
+              <span>Loading statistics…</span>
+            </div>
+
+            <!-- Error / unavailable state (shown until backend connected) -->
+            <div *ngIf="!statsLoading && statsError" class="gov-stats-unavailable" aria-live="polite">
+              <div class="gov-stat-row">
+                <div class="gov-stat-icon" aria-hidden="true">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div>
+                  <div class="gov-stat-label">Total Visitors</div>
+                  <div class="gov-stat-value gov-stat-pending" aria-label="Visitor count not yet available">
+                    —
+                  </div>
+                </div>
+              </div>
+              <div class="gov-stat-row mt-2">
+                <div class="gov-stat-icon" aria-hidden="true">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                  <div class="gov-stat-label">Last Updated</div>
+                  <div class="gov-stat-value gov-stat-pending" aria-label="Last updated date not yet available">
+                    —
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live data (shown when backend connected) -->
+            <div *ngIf="!statsLoading && !statsError && stats.totalVisitors !== null">
+              <div class="gov-stat-row">
+                <div class="gov-stat-icon" aria-hidden="true">
+                  <i class="fas fa-users"></i>
+                </div>
+                <div>
+                  <div class="gov-stat-label">Total Visitors</div>
+                  <div class="gov-stat-value" [attr.aria-label] ="'Total visitors: ' + stats.totalVisitors ">
+                    {{ stats.totalVisitors | number }}
+                  </div>
+                </div>
+              </div>
+              <div class="gov-stat-row mt-2">
+                <div class="gov-stat-icon" aria-hidden="true">
+                  <i class="fas fa-calendar-check"></i>
+                </div>
+                <div>
+                  <div class="gov-stat-label">Last Updated</div>
+                <div class="gov-stat-value" [attr.aria-label]="'Last updated: ' + stats.lastUpdated">
+                    {{ stats.lastUpdated }}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MIDDLE SECTION: Partner logos — continuous scroll ── -->
+  <div class="gov-footer-partners" aria-labelledby="partners-heading">
+    <div class="container-fluid px-0">
+
+      <h2 id="partners-heading" class="visually-hidden">Partner Logos</h2>
+
+      <!-- Scroll wrapper -->
+      <div class="gov-logo-scroll-wrap position-relative"
+           (mouseenter)="onHover(true)"
+           (mouseleave)="onHover(false)"
+           aria-label="Partner logos. Hover to pause scrolling.">
+
+        <!-- Left fade + arrow -->
+        <div class="gov-logo-fade gov-logo-fade-left" aria-hidden="true"></div>
+        <button class="gov-logo-arrow gov-logo-arrow-left"
+                type="button"
+                (click)="scrollLeft()"
+                aria-label="Scroll partners left">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <!-- Scrolling track -->
+        <div class="gov-logo-track"
+             #logoTrack
+             [class.paused]="isPaused"
+             role="list"
+             aria-label="Partner logos">
+
+          <!-- Logos duplicated for seamless loop -->
+          <a *ngFor="let logo of scrollLogos"
+             [href]="logo.linkUrl"
+             class="gov-logo-item"
+             role="listitem"
+             target="_blank"
+             rel="noopener noreferrer"
+             [attr.aria-label]="logo.name + ' (opens in new tab)'">
+            <img [src]="logo.imageUrl"
+                 [alt]="logo.name"
+                 class="gov-logo-img-scroll"
+                 loading="eager"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <!-- Placeholder -->
+            <div class="gov-logo-placeholder-scroll" style="display:none;" aria-hidden="true">
+              <i class="fas fa-building" aria-hidden="true"></i>
+              <span>{{ logo.name }}</span>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Right fade + arrow -->
+        <button class="gov-logo-arrow gov-logo-arrow-right"
+                type="button"
+                (click)="scrollRight()"
+                aria-label="Scroll partners right">
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        </button>
+        <div class="gov-logo-fade gov-logo-fade-right" aria-hidden="true"></div>
+
+      </div>
+
+      <!-- Pause hint -->
+      <!-- <p *ngIf="isPaused" class="text-center mb-0 gov-partner-counter" aria-live="polite" aria-atomic="true" style="font-size:0.72rem;padding:0.25rem 0;">
+        <span class="text-warning">
+          <i class="fas fa-pause fa-xs me-1" aria-hidden="true"></i>Paused — use arrows to browse
+        </span>
+      </p> -->
+
+    </div>
+  </div>
+
+  <!-- ── BOTTOM: Copyright + compliance ── -->
+  <div class="gov-footer-bottom">
+    <div class="container">
+      <div class="text-center">
+
+        <p class="mb-1 gov-footer-copy">
+          &copy; {{ currentYear }} State Dam Safety Organization.
+          All rights reserved. &nbsp;|&nbsp;
+          <a href="/privacy-policy" class="gov-footer-copy-link">Privacy Policy</a>
+          &nbsp;|&nbsp;
+          <a href="/terms" class="gov-footer-copy-link">Terms of Use</a>
+          &nbsp;|&nbsp;
+          <a href="/accessibility-statement" class="gov-footer-copy-link">Accessibility</a>
+          &nbsp;|&nbsp;
+          <a href="/sitemap" class="gov-footer-copy-link">Sitemap</a>
+        </p>
+
+        <p class="mb-0 gov-footer-compliance">
+          Follows
+          <a href="https://guidelines.india.gov.in" target="_blank"
+             rel="noopener noreferrer" class="gov-footer-copy-link">GIGW 3.0</a>,
+          WCAG 2.1 AA &amp; DPDP Act
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+</footer>

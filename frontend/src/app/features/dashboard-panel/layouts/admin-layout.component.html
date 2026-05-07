@@ -1,0 +1,26 @@
+<mat-sidenav-container class="sidenav-container">
+
+  <!-- SIDEBAR -->
+  <mat-sidenav #sidenav mode="side" [opened]="isSidebarOpen" class="sidenav">
+    <app-sidebar (menuClick)="onMenuClick()"></app-sidebar>
+  </mat-sidenav>
+
+  <!-- MAIN -->
+  <mat-sidenav-content>
+
+    <!-- TOOLBAR -->
+    <app-toolbar
+      [isDarkMode]="isDarkMode"
+      (toggleSidebar)="toggleSidebar(sidenav)"
+      (toggleTheme)="toggleTheme()"
+      (logout)="logout()">
+    </app-toolbar>
+
+    <!-- CONTENT -->
+    <div class="content-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

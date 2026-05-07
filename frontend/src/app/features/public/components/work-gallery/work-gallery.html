@@ -1,0 +1,202 @@
+<!-- Work Gallery — WCAG 2.1 AA, GIGW 3.0 -->
+<section class="gov-gallery-section py-5" aria-labelledby="gallery-heading"
+         (mouseenter)="stopAutoSlide()" (mouseleave)="startAutoSlide()">
+  <div class="container">
+
+    <!-- Section header -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-2 border-bottom">
+      <h2 id="gallery-heading" class="fs-5 fw-bold text-primary mb-0 d-flex align-items-center gap-2">
+        <i class="fas fa-images text-warning" aria-hidden="true"></i>
+        Work Gallery
+      </h2>
+      <a href="/gallery" class="btn btn-outline-primary btn-sm d-flex align-items-center gap-2"
+         aria-label="View full gallery">
+        <i class="fas fa-th fa-xs" aria-hidden="true"></i> View All
+      </a>
+    </div>
+
+    <!-- Category filter tabs -->
+    <div class="d-flex flex-wrap gap-2 mb-4" role="tablist" aria-label="Filter gallery by category">
+      <button
+        *ngFor="let cat of categories"
+        type="button"
+        class="btn btn-sm"
+        [class.btn-primary]="activeFilter === cat"
+        [class.btn-outline-secondary]="activeFilter !== cat"
+        role="tab"
+        [attr.aria-selected]="activeFilter === cat"
+        [attr.aria-label]="'Show ' + cat + ' images'"
+        (click)="setFilter(cat)">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Slider wrapper -->
+    <div class="position-relative">
+
+      <!-- Cards row — 3 at a time -->
+      <div class="row g-3" role="region" [attr.aria-label]="'Gallery slide ' + (currentSlide + 1) + ' of ' + totalSlides">
+        <div class="col-12 col-md-4"
+             *ngFor="let item of visibleItems; let i = index"
+             [@slideIn]>
+
+          <div class="gov-gallery-card card border-0 shadow-sm h-100"
+               (mouseenter)="stopAutoSlide()" (mouseleave)="startAutoSlide()">
+
+            <!-- Image area -->
+            <div class="gov-gallery-img-wrap position-relative overflow-hidden"
+                 style="height:210px; cursor:pointer;"
+                 (click)="openLightbox(i)"
+                 role="button"
+                 tabindex="0"
+                 [attr.aria-label]="'View ' + item.title + ' in full screen'"
+                 (keydown.enter)="openLightbox(i)"
+                 (keydown.space)="openLightbox(i)">
+
+              <!-- Actual image (add files to assets/images/gallery/) -->
+              <img [src]="item.imageUrl"
+                   [alt]="item.altText"
+                   class="w-100 h-100 gov-gallery-img"
+                   style="object-fit:cover;"
+                   loading="lazy"
+                   onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+
+              <!-- Placeholder shown when image missing -->
+              <div class="gov-gallery-placeholder w-100 h-100 d-flex flex-column align-items-center
+                          justify-content-center text-white" style="display:none !important;">
+                <i class="fas fa-image fa-2x mb-2 opacity-75" aria-hidden="true"></i>
+                <span class="small opacity-75">Image coming soon</span>
+              </div>
+
+              <!-- Hover overlay -->
+              <div class="gov-gallery-overlay position-absolute inset-0 d-flex align-items-center
+                          justify-content-center" aria-hidden="true">
+                <i class="fas fa-expand-alt fa-lg text-white"></i>
+              </div>
+
+              <!-- Category badge -->
+              <span class="badge position-absolute top-0 end-0 m-2 gov-gallery-badge"
+                    aria-hidden="true">
+                {{ item.category }}
+              </span>
+            </div>
+
+            <!-- Card body -->
+            <div class="card-body py-2 px-3">
+              <h3 class="fw-semibold mb-1" style="font-size:0.9rem; color:var(--gov-primary);">
+                {{ item.title }}
+              </h3>
+              <p class="text-secondary mb-0" style="font-size:0.78rem; line-height:1.4;">
+                {{ item.caption }}
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Prev / Next arrows -->
+      <button *ngIf="totalSlides > 1"
+              class="gov-gal-nav gov-gal-prev"
+              type="button"
+              (click)="prevSlide()"
+              aria-label="Previous gallery slide">
+        <i class="fas fa-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button *ngIf="totalSlides > 1"
+              class="gov-gal-nav gov-gal-next"
+              type="button"
+              (click)="nextSlide()"
+              aria-label="Next gallery slide">
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+      </button>
+
+    </div><!-- /position-relative -->
+
+    <!-- Dot indicators -->
+    <div *ngIf="totalSlides > 1"
+         class="d-flex justify-content-center gap-2 mt-3"
+         role="tablist" aria-label="Gallery slide navigation">
+      <button
+        *ngFor="let _ of [].constructor(totalSlides); let i = index"
+        type="button"
+        class="gov-gal-dot"
+        [class.active]="i === currentSlide"
+        role="tab"
+        [attr.aria-selected]="i === currentSlide"
+        [attr.aria-label]="'Go to slide ' + (i + 1)"
+        (click)="goToSlide(i)">
+      </button>
+    </div>
+
+    <!-- Slide counter -->
+    <p *ngIf="totalSlides > 1"
+       class="text-center text-secondary mt-1 mb-0"
+       style="font-size:0.75rem;"
+       aria-live="polite" aria-atomic="true">
+      Showing {{ currentSlide * itemsPerSlide + 1 }}–{{ slideEnd() }}
+      of {{ filteredItems.length }} images
+    </p>
+
+  </div>
+</section>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div *ngIf="lightboxOpen"
+     class="gov-lightbox"
+     role="dialog"
+     aria-modal="true"
+     [attr.aria-label]="lightboxItem.title + ' — full screen view'"
+     (click)="closeLightbox()">
+
+  <div class="gov-lightbox-inner" (click)="$event.stopPropagation()">
+
+    <!-- Close -->
+    <button class="gov-lightbox-close" type="button"
+            (click)="closeLightbox()" aria-label="Close full screen view">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+
+    <!-- Prev -->
+    <button class="gov-lightbox-nav gov-lightbox-prev" type="button"
+            (click)="lightboxPrev()" aria-label="Previous image">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+
+    <!-- Image -->
+    <div class="gov-lightbox-img-wrap">
+      <img [src]="lightboxItem.imageUrl"
+           [alt]="lightboxItem.altText"
+           class="gov-lightbox-img"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <!-- Placeholder -->
+      <div class="gov-lightbox-placeholder d-flex flex-column align-items-center
+                  justify-content-center text-white" style="display:none !important;">
+        <i class="fas fa-image fa-3x mb-3 opacity-50" aria-hidden="true"></i>
+        <span class="opacity-75">Image coming soon</span>
+      </div>
+    </div>
+
+    <!-- Caption -->
+    <div class="gov-lightbox-caption">
+      <span class="badge me-2" style="background:var(--gov-accent);color:#1a1a1a;">
+        {{ lightboxItem.category }}
+      </span>
+      <strong>{{ lightboxItem.title }}</strong>
+      <span class="mx-2 opacity-50">—</span>
+      <span>{{ lightboxItem.caption }}</span>
+    </div>
+
+    <!-- Next -->
+    <button class="gov-lightbox-nav gov-lightbox-next" type="button"
+            (click)="lightboxNext()" aria-label="Next image">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+
+    <!-- Counter -->
+    <div class="gov-lightbox-counter" aria-live="polite" aria-atomic="true">
+      {{ lightboxIndex + 1 }} / {{ filteredItems.length }}
+    </div>
+
+  </div>
+</div>

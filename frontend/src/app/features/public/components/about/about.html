@@ -1,0 +1,51 @@
+<!-- About Us Section -->
+<section class="py-4 bg-white border-bottom" aria-labelledby="about-heading">
+  <div class="container">
+
+    <h2 id="about-heading" class="fs-5 fw-bold text-primary mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+      <i class="fas fa-landmark text-warning" aria-hidden="true"></i>
+      About Us
+    </h2>
+
+    <div class="row g-4 align-items-center">
+
+      <!-- Text content -->
+      <div class="col-lg-8">
+        <p class="mb-2 text-secondary" style="font-size:0.95rem; line-height:1.7;">
+          The <strong>Water Resources &amp; Development Authority</strong> is the nodal agency
+          responsible for the regulation, development, and conservation of groundwater and surface water
+          resources across the state. We are committed to ensuring sustainable water management for
+          present and future generations.
+        </p>
+        <p class="mb-3 text-secondary" style="font-size:0.95rem; line-height:1.7;">
+          Our portal provides citizens, industries, and stakeholders with seamless access to online
+          services including groundwater extraction permits, water tanker permissions, drilling rig
+          approvals, and more — in line with the <strong>Digital India</strong> initiative.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/about" class="btn btn-primary btn-sm d-flex align-items-center gap-2">
+            <i class="fas fa-info-circle fa-xs" aria-hidden="true"></i> Read More
+          </a>
+          
+        </div>
+      </div>
+
+      <!-- Stats / highlights -->
+      <div class="col-lg-4">
+        <div class="row g-3">
+          <div class="col-6" *ngFor="let stat of stats">
+            <div class="text-center p-3 rounded border bg-light h-100">
+              <div class="fw-bold mb-1" style="font-size:1.5rem; color:var(--gov-primary);">
+                {{ stat.value }}
+              </div>
+              <div class="text-secondary" style="font-size:0.75rem; line-height:1.3;">
+                {{ stat.label }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

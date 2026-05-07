@@ -1,0 +1,283 @@
+<!-- Login Page  -->
+
+ 
+<div class="gov-login-page d-flex flex-column min-vh-100">
+<!-- accessibility bar with title -->
+   
+ <app-accessibility-bar></app-accessibility-bar>
+ <!-- header with navbar -->
+<div style="position:sticky;top:0;z-index:1040;">
+    <app-header></app-header>
+  </div>
+  <!-- Main split layout -->
+  <main id="main-content" class="flex-grow-1 d-flex" role="main" tabindex="-1">
+
+    <!-- LEFT — Illustration panel (desktop: side panel | mobile: full-screen bg) -->
+    <div class="gov-login-panel-left"
+         aria-hidden="true">
+
+      <!-- Dark gradient overlay so text stays readable over the image -->
+      <div class="gov-login-panel-overlay"></div>
+
+      <!-- Content sits on top of the background image -->
+      <div class="gov-login-illus-fallback text-center px-4 position-relative">
+        <div class="gov-login-emblem mb-4">
+          <!-- <i class="fas fa-landmark"></i> -->
+          <img src="assets/images/right-logo.png" alt="Water Resources Logo"
+               style="width:150%;height:150%;object-fit:contain;border-radius:50%;"
+               onerror="this.style.display='none';" />
+        </div>
+        <h2 class="text-white fw-bold mb-2" style="font-size:1.6rem;">
+          Secure Portal
+        </h2>
+        <p class="text-white-50 mb-4" style="font-size:0.95rem; line-height:1.7;">
+          Access services, track applications, and manage — all in one place.
+        </p>
+        <div class="d-flex flex-column gap-2 text-start">
+          <div class="d-flex align-items-center gap-3">
+            <div class="gov-login-feature-icon">
+              <i class="fas fa-shield-alt fa-sm"></i>
+            </div>
+            <span class="text-white" style="font-size:0.875rem;">Secure &amp; encrypted login</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="gov-login-feature-icon">
+              <i class="fas fa-file-alt fa-sm"></i>
+            </div>
+            <span class="text-white" style="font-size:0.875rem;">Track your applications online</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div class="gov-login-feature-icon">
+              <i class="fas fa-bell fa-sm"></i>
+            </div>
+            <span class="text-white" style="font-size:0.875rem;">Real-time status notifications</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative wave -->
+      <div class="gov-login-wave" aria-hidden="true"></div>
+    </div>
+
+    <!-- RIGHT — Login form -->
+    <div class="gov-login-panel-right d-flex align-items-center justify-content-center p-4 p-md-5">
+      <div class="gov-login-form-wrap w-100">
+        
+
+        <!-- Form header -->
+        <div class="text-center mb-4">
+          <!-- Mobile: show emblem here -->
+          <div class="gov-login-emblem-sm d-flex d-lg-none align-items-center
+                      justify-content-center mx-auto mb-3">
+            <img src="assets/images/left-logo.png" alt="Water Resources Logo"
+                 style="width:150%;height:150%;object-fit:contain;border-radius:50%;" />
+          </div>
+          <h1 class="fw-bold mb-1" style="font-size:1.5rem; color:var(--gov-primary);">
+            Login
+          </h1>
+          <p class="text-secondary mb-0" style="font-size:0.875rem;">
+            Use your registered Email and Password
+          </p>
+        </div>
+
+        <!-- Error alert -->
+        <div *ngIf="errorMessage"
+             class="alert alert-danger d-flex align-items-center gap-2 py-2 px-3 mb-3"
+             role="alert"
+             aria-live="assertive"
+             aria-atomic="true"
+             style="font-size:0.875rem;">
+          <i class="fas fa-exclamation-circle flex-shrink-0" aria-hidden="true"></i>
+          {{ errorMessage }}
+        </div>
+
+        <!-- Login form -->
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm" novalidate
+              aria-label="Login form">
+
+          <!-- User ID -->
+          <div class="mb-3">
+            <label for="userId" class="form-label fw-semibold" style="font-size:0.875rem;">
+              Email <span class="text-danger" aria-label="required">*</span>
+            </label>
+            <div class="input-group">
+              <span class="input-group-text gov-input-icon" aria-hidden="true">
+                <i class="fas fa-at fa-sm"></i>
+              </span>
+              <input
+                id="userId"
+                type="mail"
+                class="form-control gov-form-input"
+                [(ngModel)]="form.Email"
+                name="userId"
+                placeholder="Enter your Email"
+                autocomplete="username"
+                required
+                aria-required="true"
+                aria-describedby="userId-hint"
+                [class.is-invalid]="loginForm.submitted && !form.Email.trim()" />
+              <div class="invalid-feedback" id="userId-error">
+                Email is required.
+              </div>
+            </div>
+            <div id="userId-hint" class="form-text" style="font-size:0.75rem;">
+              Your registered Email.
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label for="password" class="form-label fw-semibold mb-0" style="font-size:0.875rem;">
+                Password <span class="text-danger" aria-label="required">*</span>
+              </label>
+              <a href="/forgot-password" class="gov-forgot-link" style="font-size:0.8rem;">
+                Forgot Password?
+              </a>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text gov-input-icon" aria-hidden="true">
+                <i class="fas fa-lock fa-sm"></i>
+              </span>
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                class="form-control gov-form-input"
+                [(ngModel)]="form.password"
+                name="password"
+                placeholder="Enter your Password"
+                autocomplete="current-password"
+                required
+                aria-required="true"
+                [class.is-invalid]="loginForm.submitted && !form.password.trim()" />
+              <button
+                type="button"
+                class="input-group-text gov-input-icon gov-pw-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+                [attr.aria-pressed]="showPassword">
+                <i [class]="showPassword ? 'fas fa-eye-slash fa-sm' : 'fas fa-eye fa-sm'"
+                   aria-hidden="true"></i>
+              </button>
+              <div class="invalid-feedback">
+                Password is required.
+              </div>
+            </div>
+          </div>
+
+          <!-- Remember me -->
+          <div class="mb-4">
+            <div class="form-check">
+              <input
+                id="rememberMe"
+                type="checkbox"
+                class="form-check-input"
+                [(ngModel)]="form.rememberMe"
+                name="rememberMe" />
+              <label for="rememberMe" class="form-check-label" style="font-size:0.875rem;">
+                Keep me signed in on this device
+              </label>
+            </div>
+            <p class="text-secondary mt-1 mb-0" style="font-size:0.72rem;">
+              Do not use this option on shared or public computers.
+            </p>
+          </div>
+
+          <!-- CAPTCHA -->
+          <div class="mb-4">
+            <label class="form-label fw-semibold d-block" style="font-size:0.875rem;">
+              CAPTCHA Verification
+              <span class="text-danger" aria-label="required">*</span>
+            </label>
+
+            <!-- CAPTCHA display box -->
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <div class="gov-captcha-box flex-grow-1"
+                   aria-label="CAPTCHA code: {{ captchaText }}"
+                   role="img"
+                   aria-live="polite">
+                <span *ngFor="let ch of captchaText.split('')"
+                      class="gov-captcha-char"
+                      [style.transform]="'rotate(' + ((-8 + (captchaText.indexOf(ch) * 3)) % 12) + 'deg)'">
+                  {{ ch }}
+                </span>
+              </div>
+              <button type="button"
+                      class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1 flex-shrink-0"
+                      (click)="generateCaptcha()"
+                      aria-label="Refresh CAPTCHA — generate a new code">
+                <i class="fas fa-sync-alt fa-xs" aria-hidden="true"></i>
+                <span class="d-none d-sm-inline" style="font-size:0.78rem;">Refresh</span>
+              </button>
+            </div>
+
+            <!-- CAPTCHA input -->
+            <div class="input-group">
+              <span class="input-group-text gov-input-icon" aria-hidden="true">
+                <i class="fas fa-keyboard fa-sm"></i>
+              </span>
+              <input
+                id="captchaInput"
+                type="text"
+                class="form-control gov-form-input"
+                [class.is-invalid]="captchaError"
+                [(ngModel)]="form.captchaInput"
+                name="captchaInput"
+                placeholder="Enter the code shown above"
+                autocomplete="off"
+                maxlength="6"
+                required
+                aria-required="true"
+                aria-describedby="captcha-hint captcha-error"
+                spellcheck="false" />
+              <div id="captcha-error" class="invalid-feedback">
+                Incorrect CAPTCHA. please try again.
+              </div>
+            </div>
+            <div id="captcha-hint" class="form-text" style="font-size:0.72rem;">
+              Enter the 6-character code exactly as shown. Case-sensitive.
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2 fw-semibold"
+            style="padding:0.65rem;"
+            [disabled]="isSubmitting"
+            aria-label="Sign in to your account">
+            <span *ngIf="isSubmitting"
+                  class="spinner-border spinner-border-sm"
+                  role="status"
+                  aria-hidden="true"></span>
+            <i *ngIf="!isSubmitting" class="fas fa-sign-in-alt fa-sm" aria-hidden="true"></i>
+            {{ isSubmitting ? 'Loging in…' : 'Login' }}
+          </button>
+
+        </form>
+
+
+        <!-- Help links -->
+        <div class="d-flex justify-content-center flex-wrap gap-3 mt-4 pt-3 border-top">
+          <a href="/help" class="gov-help-link">
+            <i class="fas fa-question-circle fa-xs me-1" aria-hidden="true"></i>Help
+          </a>
+          <a href="/accessibility-statement" class="gov-help-link">
+            <i class="fas fa-universal-access fa-xs me-1" aria-hidden="true"></i>Accessibility
+          </a>
+          <a href="/privacy-policy" class="gov-help-link">
+            <i class="fas fa-shield-alt fa-xs me-1" aria-hidden="true"></i>Privacy Policy
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <app-site-footer></app-site-footer>
+
+</div>
+
+  

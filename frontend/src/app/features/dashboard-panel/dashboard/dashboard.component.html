@@ -1,0 +1,35 @@
+<div class="dashboard-container fade-in">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p class="subtitle">Welcome back! Here's what's happening today.</p>
+  </div>
+  
+  <div class="stats-grid">
+    <mat-card class="stat-card" *ngFor="let card of statsCards">
+      <mat-card-content>
+        <div class="stat-icon" [class]="'stat-icon ' + card.iconClass">
+          <span class="material-symbols-outlined">{{card.icon}}</span>
+        </div>
+        <div class="stat-info">
+          <h3>{{card.title}}</h3>
+          <h2>{{card.value}}</h2>
+          <span class="trend" [class.up]="card.trend.includes('+')">
+            {{card.trend}}
+          </span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  
+  <mat-card class="activity-card">
+    <mat-card-header>
+      <mat-card-title>
+        <span class="material-symbols-outlined">history</span>
+        Recent Activity
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mtx-grid [data]="recentData" [columns]="gridColumns"></mtx-grid>
+    </mat-card-content>
+  </mat-card>
+</div>  

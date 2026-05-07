@@ -1,0 +1,14 @@
+mat-nav-list {
+  width: 250px;
+}
+
+a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.active-link {
+  background: rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+}

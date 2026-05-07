@@ -1,0 +1,153 @@
+<!-- Accessibility Bar — WCAG 2.4.1, GIGW 3.0 -->
+<div class="gov-topbar" role="navigation" aria-label="Accessibility options">
+  <div class="container-fluid px-2">
+
+    <!-- ===== DESKTOP layout (md and above) ===== -->
+    <div class="gov-topbar-desktop d-none d-md-grid py-2">
+
+      <!-- LEFT: Clock — fixed width -->
+      <div class="gov-topbar-left">
+        <div class="gov-clock d-flex align-items-center gap-2">
+          <i class="fas fa-clock fa-sm" aria-hidden="true"></i>
+          <time [attr.datetime]="currentTime()" aria-live="off" aria-atomic="true">
+            {{ currentTime() }}
+          </time>
+        </div>
+      </div>
+
+      <!-- CENTER: Title — truly centered via CSS grid -->
+      <div class="gov-topbar-center text-center">
+        <h2 class="gov-topbar-title mb-0">State Dam Safety Organization</h2>
+        <!-- <p class="gov-topbar-subtitle mb-0">Water Resources &amp; Development Authority</p> -->
+      </div>
+
+      <!-- RIGHT: Accessibility options — fixed width -->
+      <div class="gov-topbar-right d-flex align-items-center justify-content-end gap-1 flex-wrap">
+
+        <a href="#main-content" class="gov-acc-btn" aria-label="Skip to main content">
+          <i class="fas fa-arrow-down fa-xs" aria-hidden="true"></i>
+          <span>Skip</span>
+        </a>
+        <span class="gov-divider" aria-hidden="true">|</span>
+
+        <div class="position-relative">
+          <button type="button" class="gov-acc-btn"
+            (click)="toggleSearch()"
+            [attr.aria-expanded]="isSearchOpen"
+            aria-controls="acc-search-panel"
+            aria-label="Toggle site search">
+            <i class="fas fa-search fa-xs" aria-hidden="true"></i>
+            <span>Search</span>
+          </button>
+          <div id="acc-search-panel" class="gov-search-panel p-2" [class.open]="isSearchOpen"
+               role="search" aria-label="Site search">
+            <form (ngSubmit)="onSearch($event)" class="d-flex gap-1">
+              <label for="acc-search-input" class="visually-hidden">Search this website</label>
+              <input id="acc-search-input" type="search" class="form-control form-control-sm"
+                     placeholder="Search…" [(ngModel)]="searchQuery" name="searchQuery"
+                     autocomplete="off" aria-label="Search this website" />
+              <button type="submit" class="btn btn-primary btn-sm" aria-label="Submit search">
+                <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <span class="gov-divider" aria-hidden="true">|</span>
+
+        <div class="d-inline-flex align-items-center gap-1" role="group" aria-label="Text size controls">
+          <button type="button" class="gov-acc-btn" (click)="decreaseFontSize()"
+            [disabled]="currentFontSize === 'sm'" aria-label="Decrease text size"
+            style="font-size:0.72rem;font-weight:700;">A-</button>
+          <button type="button" class="gov-acc-btn" (click)="increaseFontSize()"
+            [disabled]="currentFontSize === 'xl'" aria-label="Increase text size"
+            style="font-size:0.9rem;font-weight:700;">A+</button>
+          <span class="visually-hidden" aria-live="polite" aria-atomic="true">{{ getFontSizeLabel() }}</span>
+        </div>
+        <span class="gov-divider" aria-hidden="true">|</span>
+
+        <button type="button" class="gov-acc-btn" (click)="toggleLanguage()"
+          [attr.aria-label]="'Switch to ' + currentLangLabel">
+          <i class="fas fa-language fa-sm" aria-hidden="true"></i>
+          <span>{{ currentLangLabel }}</span>
+        </button>
+        <span class="gov-divider" aria-hidden="true">|</span>
+
+        <a href="/sitemap" class="gov-acc-btn" aria-label="View sitemap">
+          <i class="fas fa-sitemap fa-xs" aria-hidden="true"></i>
+          <span>Sitemap</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ===== MOBILE layout (below md) ===== -->
+    <div class="d-md-none">
+
+      <!-- Row 1: Clock left | Accessibility right -->
+      <div class="d-flex align-items-center justify-content-between py-1 px-1">
+
+        <!-- Clock -->
+        <div class="gov-clock d-flex align-items-center gap-1">
+          <i class="fas fa-clock fa-xs" aria-hidden="true"></i>
+          <time [attr.datetime]="currentTime()" aria-live="off" aria-atomic="true">
+            {{ currentTime() }}
+          </time>
+        </div>
+
+        <!-- Accessibility icons -->
+        <div class="d-flex align-items-center gap-1">
+
+          <div class="position-relative">
+            <button type="button" class="gov-acc-btn"
+              (click)="toggleSearch()"
+              [attr.aria-expanded]="isSearchOpen"
+              aria-controls="acc-search-panel-mobile"
+              aria-label="Toggle site search">
+              <i class="fas fa-search fa-xs" aria-hidden="true"></i>
+            </button>
+            <div id="acc-search-panel-mobile" class="gov-search-panel p-2" [class.open]="isSearchOpen"
+                 role="search" aria-label="Site search" style="right:0;left:auto;">
+              <form (ngSubmit)="onSearch($event)" class="d-flex gap-1">
+                <label for="acc-search-input-m" class="visually-hidden">Search this website</label>
+                <input id="acc-search-input-m" type="search" class="form-control form-control-sm"
+                       placeholder="Search…" [(ngModel)]="searchQuery" name="searchQueryM"
+                       autocomplete="off" aria-label="Search this website" />
+                <button type="submit" class="btn btn-primary btn-sm" aria-label="Submit search">
+                  <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="d-inline-flex align-items-center gap-1" role="group" aria-label="Text size controls">
+            <button type="button" class="gov-acc-btn" (click)="decreaseFontSize()"
+              [disabled]="currentFontSize === 'sm'" aria-label="Decrease text size"
+              style="font-size:0.65rem;font-weight:700;">A-</button>
+            <button type="button" class="gov-acc-btn" (click)="increaseFontSize()"
+              [disabled]="currentFontSize === 'xl'" aria-label="Increase text size"
+              style="font-size:0.8rem;font-weight:700;">A+</button>
+            <span class="visually-hidden" aria-live="polite" aria-atomic="true">{{ getFontSizeLabel() }}</span>
+          </div>
+
+          <button type="button" class="gov-acc-btn" (click)="toggleLanguage()"
+            [attr.aria-label]="'Switch to ' + currentLangLabel">
+            <i class="fas fa-language fa-xs" aria-hidden="true"></i>
+          </button>
+
+          <a href="/sitemap" class="gov-acc-btn" aria-label="View sitemap">
+            <i class="fas fa-sitemap fa-xs" aria-hidden="true"></i>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Row 2: Title centered -->
+      <div class="text-center py-1 border-top" style="border-color:rgba(200,216,240,0.15) !important;">
+        <h2 class="gov-topbar-title mb-0">State Dam Safety Organization</h2>
+        <!-- <p class="gov-topbar-subtitle mb-0">Water Resources &amp; Development Authority</p> -->
+      </div>
+
+    </div>
+
+  </div>
+</div>

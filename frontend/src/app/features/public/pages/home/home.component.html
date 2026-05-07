@@ -1,0 +1,117 @@
+<!-- Home Page -->
+<div class="d-flex flex-column min-vh-100">
+
+  <app-accessibility-bar></app-accessibility-bar>
+  <div style="position:sticky;top:0;z-index:1040;">
+    <app-header></app-header>
+  </div>
+  <app-news-ticker></app-news-ticker>
+  <app-banner-slider></app-banner-slider>
+
+  <!-- Main content -->
+  <main id="main-content" class="flex-grow-1 bg-light" role="main" tabindex="-1">
+
+    <!-- About Us -->
+    <app-about></app-about>
+
+    <!-- Quick Services -->
+    <!-- <section class="py-4 bg-white border-bottom" aria-labelledby="services-heading">
+      <div class="container">
+        <h2 id="services-heading" class="fs-5 fw-bold text-primary mb-3 pb-2 border-bottom d-flex align-items-center gap-2">
+          <i class="fas fa-th-large text-warning" aria-hidden="true"></i>
+          Quick Services
+        </h2>
+        <div class="row g-3">
+          <div class="col-6 col-sm-4 col-md-3" *ngFor="let service of quickServices">
+            <a [href]="service.url" class="gov-service-card" [attr.aria-label]="service.label">
+              <div class="gov-service-icon">
+                <i [class]="service.icon" aria-hidden="true"></i>
+              </div>
+              <span class="gov-service-label">{{ service.label }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Announcements + Important Links -->
+    <section class="py-4" aria-labelledby="ann-heading">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- Announcements -->
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="gov-card-header">
+                <h2 id="ann-heading" class="gov-card-title d-flex align-items-center gap-2">
+                  <i class="fas fa-bell fa-sm" aria-hidden="true"></i> Announcements
+                </h2>
+                <a href="/announcements" class="gov-view-all d-flex align-items-center gap-1"
+                   aria-label="View all announcements">
+                  View All <i class="fas fa-arrow-right fa-xs" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <!-- Scrolling ticker viewport -->
+              <div class="gov-ann-viewport"
+                   (mouseenter)="annPaused = true"
+                   (mouseleave)="annPaused = false"
+                   aria-label="Announcements ticker. Hover to pause."
+                   role="region">
+                <ul class="gov-ann-track list-unstyled mb-0"
+                    [class.paused]="annPaused"
+                    [style.animation-duration]="annDuration"
+                    role="list">
+                  <!-- Items duplicated for seamless loop -->
+                  <!-- <ng-container *ngFor="let repeat of [0,1]"> -->
+                    <li *ngFor="let item of announcements"
+                        class="gov-ann-item"
+                        role="listitem">
+                      <span class="gov-ann-date" [attr.aria-label]="'Date: ' + item.date">
+                        {{ item.date }}
+                      </span>
+                      <a [href]="item.url" class="gov-ann-link">{{ item.title }}</a>
+                      <span *ngIf="item.isNew" class="gov-badge-new" aria-label="New">NEW</span>
+                    </li>
+                  <!-- </ng-container> -->
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Important Links -->
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="gov-card-header">
+                <h2 class="gov-card-title d-flex align-items-center gap-2">
+                  <i class="fas fa-link fa-sm" aria-hidden="true"></i> Important Links
+                </h2>
+              </div>
+              <ul class="list-unstyled mb-0" role="list">
+                <li *ngFor="let link of importantLinks" role="listitem">
+                  <a [href]="link.url" class="gov-imp-link"
+                     [attr.target]="link.external ? '_blank' : null"
+                     [attr.rel]="link.external ? 'noopener noreferrer' : null"
+                     [attr.aria-label]="link.label + (link.external ? ' (opens in new tab)' : '')">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                    {{ link.label }}
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Work Gallery -->
+  <app-work-gallery></app-work-gallery>
+
+  <!-- Footer -->
+  <app-site-footer></app-site-footer>
+
+</div>

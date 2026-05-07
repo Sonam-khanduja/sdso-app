@@ -1,0 +1,33 @@
+<!-- News Ticker — WCAG 2.1 AA -->
+<section class="gov-news-bar" aria-label="Latest news and announcements">
+  <div class="container-fluid d-flex align-items-center gap-2 px-3 py-2">
+
+    <span class="gov-news-label d-flex align-items-center gap-1">
+      <i class="fas fa-bullhorn fa-xs" aria-hidden="true"></i>
+      <span class="d-none d-sm-inline">Latest</span>
+    </span>
+
+    <button type="button"
+      class="btn btn-sm btn-outline-primary py-0 px-2 flex-shrink-0"
+      style="font-size:0.75rem;"
+      (click)="togglePause()"
+      [attr.aria-label]="isPaused ? 'Play news ticker' : 'Pause news ticker'"
+      [attr.aria-pressed]="isPaused">
+      <i [class]="isPaused ? 'fas fa-play' : 'fas fa-pause'" aria-hidden="true"></i>
+    </button>
+
+    <div class="gov-ticker-track" role="marquee" aria-live="off" aria-label="Scrolling news">
+      <div class="gov-ticker-content" #tickerContent [class.paused]="isPaused">
+        <span *ngFor="let item of newsItems" class="gov-ticker-item" [innerHTML]="item.html"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Screen-reader static list -->
+  <div class="visually-hidden" aria-label="News announcements">
+    <ul>
+      <li *ngFor="let item of newsItems" [innerHTML]="item.html"></li>
+    </ul>
+  </div>
+</section>

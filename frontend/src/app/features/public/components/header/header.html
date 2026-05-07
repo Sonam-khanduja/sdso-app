@@ -1,0 +1,179 @@
+<!-- Site Header — WCAG 2.1 AA, GIGW 3.0 -->
+<header class="gov-header position-relative" role="banner">
+  <div class="container-fluid px-3 px-md-4 py-0">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+
+      <!-- LEFT LOGO -->
+      <a href="/" class="text-decoration-none flex-shrink-0" aria-label="Go to homepage">
+        <img src="assets/images/left-logo.png"
+             alt="Water Resources Authority Emblem"
+             class="gov-logo-img"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gov-logo-placeholder" aria-hidden="true" style="display:none;">
+          <i class="fas fa-landmark"></i>
+        </div>
+      </a>
+
+      <!-- CENTER: Nav -->
+      <div class="flex-grow-1">
+        <nav role="navigation" aria-label="Primary navigation">
+
+          <!-- ── Desktop nav ── -->
+          <ul class="gov-header-nav-list d-none d-lg-flex align-items-center justify-content-center list-unstyled mb-0 gap-1 flex-wrap">
+
+            <li *ngFor="let item of navItems"
+                class="position-relative"
+                [class.gov-nav-dropdown]="item.children"
+                (mouseenter)="item.children ? openDropdownMenu(item.label) : null"
+                (mouseleave)="item.children ? closeDropdownMenu() : null">
+
+              <!-- Item with children: button + chevron -->
+              <ng-container *ngIf="item.children; else plainLink">
+                <button type="button"
+                        class="gov-header-nav-link gov-header-nav-btn d-flex align-items-center gap-1"
+                        (click)="toggleDropdown(item.label)"
+                        [attr.aria-expanded]="openDropdown === item.label"
+                        [attr.aria-haspopup]="true">
+                  {{ item.label }}
+                  <i class="fas fa-chevron-down fa-xs gov-nav-chevron"
+                     [class.rotated]="openDropdown === item.label"
+                     aria-hidden="true"></i>
+                </button>
+              </ng-container>
+
+              <!-- Plain link -->
+              <ng-template #plainLink>
+                <a [href]="item.route" class="gov-header-nav-link">{{ item.label }}</a>
+              </ng-template>
+
+              <!-- Dropdown panel -->
+              <ul *ngIf="item.children"
+                  class="gov-nav-dropdown-menu list-unstyled mb-0"
+                  [class.open]="openDropdown === item.label"
+                  (mouseenter)="openDropdownMenu(item.label)"
+                  (mouseleave)="closeDropdownMenu()"
+                  role="menu">
+                <li *ngFor="let child of item.children" role="none">
+                  <a [href]="child.route"
+                     class="gov-nav-dropdown-item d-flex align-items-center gap-2"
+                     role="menuitem"
+                     (click)="closeDropdownMenu()">
+                    <i [class]="child.icon + ' fa-xs'" aria-hidden="true"></i>
+                    {{ child.label }}
+                  </a>
+                </li>
+              </ul>
+
+            </li>
+
+            <!-- Login / Home button -->
+            <li>
+              <ng-container *ngIf="isLoginPage; else loginBtn">
+                <a href="/"
+                   class="btn btn-outline-primary btn-sm fw-semibold d-flex align-items-center gap-1 ms-2"
+                   aria-label="Back to homepage">
+                  <i class="fas fa-home fa-xs" aria-hidden="true"></i> Home
+                </a>
+              </ng-container>
+              <ng-template #loginBtn>
+                <a href="/login"
+                   class="btn btn-warning btn-sm fw-semibold d-flex align-items-center gap-1 ms-2"
+                   aria-label="Login to your account">
+                  <i class="fas fa-sign-in-alt fa-xs" aria-hidden="true"></i> Login
+                </a>
+              </ng-template>
+            </li>
+          </ul>
+
+          <!-- ── Mobile: hamburger + login ── -->
+          <div class="d-flex d-lg-none align-items-center justify-content-center gap-2">
+            <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-2"
+              type="button"
+              (click)="toggleMenu()"
+              [attr.aria-expanded]="isMenuOpen"
+              aria-controls="mobile-nav-menu"
+              [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'">
+              <i [class]="isMenuOpen ? 'fas fa-times' : 'fas fa-bars'" aria-hidden="true"></i>
+              <span>{{ isMenuOpen ? 'Close' : 'Menu' }}</span>
+            </button>
+            <a *ngIf="!isLoginPage; else homeBtn"
+               href="/login"
+               class="btn btn-warning btn-sm fw-semibold d-flex align-items-center gap-1"
+               aria-label="Login to your account">
+              <i class="fas fa-sign-in-alt fa-xs" aria-hidden="true"></i> Login
+            </a>
+            <ng-template #homeBtn>
+              <a href="/"
+                 class="btn btn-outline-primary btn-sm fw-semibold d-flex align-items-center gap-1"
+                 aria-label="Back to homepage">
+                <i class="fas fa-home fa-xs" aria-hidden="true"></i> Home
+              </a>
+            </ng-template>
+          </div>
+
+        </nav>
+      </div>
+
+      <!-- RIGHT LOGO -->
+      <a href="/" class="text-decoration-none flex-shrink-0" aria-label="Go to homepage">
+        <img src="assets/images/right-logo.png"
+             alt="Ministry Logo"
+             class="gov-logo-img"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="gov-logo-placeholder" aria-hidden="true" style="display:none;">
+          <i class="fas fa-water"></i>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</header>
+
+<!-- ── Mobile dropdown — outside header so it's never clipped ── -->
+<div id="mobile-nav-menu"
+     class="gov-mobile-menu d-lg-none"
+     [class.open]="isMenuOpen"
+     role="navigation"
+     aria-label="Mobile navigation menu">
+  <ul class="list-unstyled mb-0">
+    <li *ngFor="let item of navItems">
+
+      <!-- Item with children: accordion toggle -->
+      <ng-container *ngIf="item.children; else mobilePlain">
+        <button type="button"
+                class="gov-mobile-nav-link w-100 d-flex align-items-center gap-2 border-0 bg-transparent"
+                (click)="toggleMobileDropdown(item.label)"
+                [attr.aria-expanded]="mobileOpenDropdown === item.label">
+          <i [class]="item.icon + ' fa-xs'" aria-hidden="true"></i>
+          <span class="flex-grow-1 text-start">{{ item.label }}</span>
+          <i class="fas fa-chevron-down fa-xs gov-nav-chevron"
+             [class.rotated]="mobileOpenDropdown === item.label"
+             aria-hidden="true"></i>
+        </button>
+        <!-- Accordion children -->
+        <ul *ngIf="mobileOpenDropdown === item.label"
+            class="list-unstyled mb-0 gov-mobile-submenu">
+          <li *ngFor="let child of item.children">
+            <a [href]="child.route"
+               class="gov-mobile-nav-link gov-mobile-sublink d-flex align-items-center gap-2"
+               (click)="closeMenu()">
+              <i [class]="child.icon + ' fa-xs'" aria-hidden="true"></i>
+              {{ child.label }}
+            </a>
+          </li>
+        </ul>
+      </ng-container>
+
+      <!-- Plain link -->
+      <ng-template #mobilePlain>
+        <a [href]="item.route"
+           class="gov-mobile-nav-link d-flex align-items-center gap-2"
+           (click)="closeMenu()">
+          <i [class]="item.icon + ' fa-xs'" aria-hidden="true"></i>
+          {{ item.label }}
+        </a>
+      </ng-template>
+
+    </li>
+  </ul>
+</div>
